@@ -1,0 +1,83 @@
+services:
+  mariadb:
+    build: ./requirements/mariadb
+    image: mariadb:custom
+    container_name: mariadb_container
+    env_file:
+      - .env
+    secrets:
+      - db_root_password
+      - db_password
+      - admin_password
+    environment:
+      MYSQL_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    volumes:
+      - database:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    networks:
+      - inception_network
+
+  wordpress:
+    build: ./requirements/wordpress
+    image: wordpress:custom
+    container_name: wordpress_container
+    env_file:
+      - .env
+    secrets:
+      - admin_password
+      - db_password
+    environment:
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+    volumes:
+      - website:/var/www/html
+    ports:
+      - "9000:9000"
+    restart: unless-stopped
+    networks:
+      - inception_network
+
+  nginx:
+    build: ./requirements/nginx
+    image: nginx:custom
+    container_name: nginx_container
+    env_file:
+      - .env
+    volumes:
+      - website:/var/www/html
+    ports:
+      - "443:443"
+    restart: unless-stopped
+    networks:
+      - inception_network
+
+networks:
+  inception_network:
+    driver: bridge
+
+volumes:
+  database:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/ekrause/data/database
+
+  website:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/ekrause/data/website
+
+secrets:
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  admin_password:
+    file: ../secrets/admin_password.txt
+  db_password:
+    file: ../secrets/db_password.txt
