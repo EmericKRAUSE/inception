@@ -9,7 +9,7 @@ RUN	mkdir -p /etc/nginx/ssl && \
 	-newkey rsa:2048 \
 	-keyout /etc/nginx/ssl/nginx.key \
 	-out /etc/nginx/ssl/nginx.crt \
-	-subj "/C=FR/ST=Paris/L=Paris/O=42/CN=localhost"
+	-subj "/C=FR/ST=Paris/L=Paris/O=42/CN=ekrause"
 
 COPY	conf/nginx.conf /etc/nginx/nginx.conf
 

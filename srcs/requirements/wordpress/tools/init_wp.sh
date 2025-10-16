@@ -15,6 +15,7 @@ until mysqladmin ping -h mariadb -u root --silent; do
 done
 
 if [ ! -f wp-config.php ]; then
+
 	wp config create \
 		--dbname="wordpress" \
 		--dbuser="$MYSQL_USER" \
@@ -29,6 +30,12 @@ if [ ! -f wp-config.php ]; then
 		--admin_password="$MYSQL_ADMIN_PASSWORD" \
 		--admin_email="ekrause@example.com" \
 		--skip-email \
+		--allow-root
+
+	wp user create \
+		$MYSQL_USER \
+		user@example.com \
+		--user_pass="$MYSQL_USER_PASSWORD" \
 		--allow-root
 fi
 
