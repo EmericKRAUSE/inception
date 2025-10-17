@@ -9,7 +9,4 @@ COPY	./tools/init_db.sh /init_db.sh
 
 RUN chmod +x /init_db.sh
 
-RUN	mkdir -p /run/mysqld \
-	&& chown -R mysql:mysql /run/mysqld
-
 ENTRYPOINT ["/init_db.sh"]
