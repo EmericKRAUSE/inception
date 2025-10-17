@@ -13,7 +13,6 @@ if [ ! -f "/var/lib/mysql/.db_initialized" ]; then
 
 	touch /var/lib/mysql/.db_initialized
 
-	echo "db_init is now created"
 	mysqld_safe &
 
 	until mysqladmin ping --silent; do
@@ -30,8 +29,6 @@ FLUSH PRIVILEGES;
 EOSQL
 
 	mysqladmin shutdown
-else
-	echo "already created"
 fi
 
 exec mysqld_safe
